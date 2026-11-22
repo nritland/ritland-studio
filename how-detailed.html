@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the studio works — Ritland Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#121211; --dim:#7d7d79; --faint:#c7c7c3; --line:rgba(18,18,17,.14); --accent:#e10600;
+    --futura:"Futura PT","Futura","Jost","Century Gothic",sans-serif; --pad:clamp(20px,4vw,48px); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { background:#fff; color:var(--ink); -webkit-font-smoothing:antialiased; }
+  body { font-family:var(--futura); font-weight:300; font-size:15px; line-height:1.75; letter-spacing:.02em; }
+  a { color:inherit; text-decoration:none; } a:hover { color:var(--accent); }
+  .up { text-transform:uppercase; letter-spacing:.16em; font-size:11px; }
+  .bar { position:sticky; top:0; z-index:5; background:#fff; display:flex; justify-content:space-between; align-items:center;
+    padding:0 var(--pad); height:52px; border-bottom:1px solid var(--line); }
+  .bar .id { display:flex; align-items:center; gap:10px; } .bar .id b { width:7px; height:7px; background:var(--ink); display:inline-block; }
+  main { padding:clamp(40px,8vh,90px) var(--pad) 80px; max-width:1480px; margin:0 auto; }
+  .prompt { display:flex; gap:10px; color:var(--dim); margin-bottom:14px; } .prompt .p,.prompt .c { color:var(--ink); } .prompt .path { color:var(--faint); }
+  .out { padding-left:20px; border-left:1px solid var(--line); max-width:680px; margin-bottom:28px; }
+  .out .note { color:var(--dim); }
+  .dia { border:1px solid var(--line); }
+  .dia svg { display:block; width:100%; height:auto; }
+  svg text { font-family:var(--futura); text-transform:uppercase; letter-spacing:.14em; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="id up" href="index.html"><b></b>Ritland Studio</a>
+  <a class="up" href="how.html" style="color:var(--dim)">← simple version</a>
+</header>
+<main>
+  <div class="prompt"><span class="p">›</span><span class="c">how</span></div>
+  <div class="out"><p class="note">One designer directs. An AI orchestration layer runs the work: it briefs specialist models, keeps a single model as the source of truth, checks every revision against hard rules and an independent critic, and turns every failure into a rule or a skill, so the next project starts further ahead.</p></div>
+
+  <div class="dia" id="dia">
+<svg viewBox="0 0 1400 960" role="img" aria-label="Diagram of the studio workflow: the director briefs Hermes, the orchestration layer; Hermes dispatches experts, one builder and an independent critic; the builder edits one model; the model is checked by design-rule gates and produces drawings, parts lists, assembly guides and a process twin, which go back to the director for review; failures and lessons go into shared memory and skills, which feed the next project.">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#121211" stroke-width="1.3"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#e10600" stroke-width="1.3"/></marker>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0 H0 V40" fill="none" stroke="#121211" stroke-opacity=".05"/></pattern>
+  </defs>
+  <rect width="1400" height="960" fill="url(#g)"/>
+
+  <!-- frame + ticks -->
+  <rect x="16" y="16" width="1368" height="928" fill="none" stroke="#c7c7c3"/>
+  <text x="40" y="52" font-size="12" fill="#7d7d79">09  /  How the studio works</text>
+
+  <!-- boxes -->
+  <g fill="#fff" stroke="#121211" stroke-width="1.3">
+    <rect x="540" y="80" width="320" height="96"/>
+    <rect x="400" y="236" width="600" height="104"/>
+    <rect x="100" y="436" width="320" height="104"/>
+    <rect x="540" y="436" width="320" height="104"/>
+    <rect x="980" y="436" width="320" height="104"/>
+    <rect x="100" y="636" width="320" height="104"/>
+    <rect x="980" y="636" width="320" height="104"/>
+  </g>
+  <rect x="540" y="636" width="320" height="104" fill="#fff" stroke="#e10600" stroke-width="2"/>
+  <rect x="100" y="820" width="1200" height="84" fill="#fff" stroke="#e10600" stroke-width="1.3" stroke-dasharray="7 5"/>
+
+  <!-- worker band label -->
+  <g font-size="10" fill="#7d7d79" text-anchor="middle">
+    <text x="480" y="574">workers are interchangeable models</text>
+    <text x="480" y="592">the cheapest one that can do the task</text>
+  </g>
+
+  <!-- flows -->
+  <g fill="none" stroke="#121211" stroke-width="1.3">
+    <path d="M700 176 V236" marker-end="url(#a)"/>
+    <path d="M560 340 V390 H260 V436" marker-end="url(#a)"/>
+    <path d="M700 340 V436" marker-end="url(#a)"/>
+    <path d="M840 340 V390 H1140 V436" marker-end="url(#a)"/>
+    <path d="M700 540 V636" marker-end="url(#a)"/>
+    <path d="M420 488 H540" marker-end="url(#a)"/>
+    <path d="M540 688 H420" marker-end="url(#a)"/>
+    <path d="M860 688 H980" marker-end="url(#a)"/>
+    <path d="M1140 636 V540" marker-end="url(#a)"/>
+    <path d="M1300 688 H1340 V128 H860" marker-end="url(#a)"/>
+  </g>
+  <!-- returns to orchestration -->
+  <g fill="none" stroke="#7d7d79" stroke-width="1" stroke-dasharray="4 5">
+    <path d="M1300 488 H1320 V288 H1000" marker-end="url(#a)"/>
+    <path d="M260 636 V590 H80 V300 H400" marker-end="url(#a)"/>
+  </g>
+  <!-- learning loop -->
+  <g fill="none" stroke="#e10600" stroke-width="1.5">
+    <path d="M260 740 V820" marker-end="url(#r)"/>
+    <path d="M980 520 H920 V820" marker-end="url(#r)"/>
+    <path d="M100 862 H48 V256 H400" marker-end="url(#r)"/>
+  </g>
+
+  <!-- text -->
+  <g fill="#121211" text-anchor="middle">
+    <text x="700" y="122" font-size="19">Director</text>
+    <text x="700" y="150" font-size="11" fill="#7d7d79">brief · intent · decisions</text>
+
+    <text x="700" y="280" font-size="24">Hermes</text>
+    <text x="700" y="308" font-size="11" fill="#7d7d79">orchestration · one owner of state, briefs and acceptance</text>
+
+    <text x="260" y="478" font-size="17">Experts</text>
+    <text x="260" y="504" font-size="11" fill="#7d7d79">parallel specialists</text>
+    <text x="260" y="522" font-size="11" fill="#7d7d79">cited dossiers + calc scripts</text>
+
+    <text x="700" y="478" font-size="17">Builder</text>
+    <text x="700" y="504" font-size="11" fill="#7d7d79">one per model · native Rhino</text>
+    <text x="700" y="522" font-size="11" fill="#7d7d79">a block for every real part</text>
+
+    <text x="1140" y="478" font-size="17">Critic</text>
+    <text x="1140" y="504" font-size="11" fill="#7d7d79">independent · own scripts</text>
+    <text x="1140" y="522" font-size="11" fill="#7d7d79">refuted if uncertain</text>
+
+    <text x="260" y="678" font-size="17">Gates</text>
+    <text x="260" y="704" font-size="11" fill="#7d7d79">design rules · clash · contact</text>
+    <text x="260" y="722" font-size="11" fill="#7d7d79">footprint · mass · cost</text>
+
+    <text x="700" y="678" font-size="19" fill="#e10600">The model</text>
+    <text x="700" y="704" font-size="11" fill="#7d7d79">single source of truth</text>
+    <text x="700" y="722" font-size="11" fill="#7d7d79">geometry · parts · assembly logic</text>
+
+    <text x="1140" y="678" font-size="17">Outputs</text>
+    <text x="1140" y="704" font-size="11" fill="#7d7d79">drawings · BOM + cost</text>
+    <text x="1140" y="722" font-size="11" fill="#7d7d79">assembly guide · process twin</text>
+
+    <text x="700" y="856" font-size="17" fill="#e10600">Memory + skills</text>
+    <text x="700" y="882" font-size="11" fill="#7d7d79">shared notes · decisions · every failure becomes a rule or a procedure</text>
+  </g>
+  <g font-size="10" fill="#7d7d79">
+    <text x="440" y="480">dims + prices</text>
+    <text x="712" y="600">edits</text>
+    <text x="430" y="680">checked</text>
+    <text x="868" y="708">derived</text>
+    <text x="1152" y="600">reads</text>
+    <text x="1352" y="420" transform="rotate(90 1352 420)">review · redline</text>
+    <text x="1012" y="280">verdict</text>
+    <text x="92" y="420" transform="rotate(-90 92 420)">pass / fail</text>
+  </g>
+  <g font-size="10" fill="#e10600">
+    <text x="272" y="790">defects</text>
+    <text x="932" y="790">findings</text>
+    <text x="60" y="560" transform="rotate(-90 60 560)">next project starts here</text>
+  </g>
+
+  <!-- legend -->
+  <g font-size="10" fill="#7d7d79">
+    <line x1="1000" y1="46" x2="1030" y2="46" stroke="#121211" stroke-width="1.3"/><text x="1036" y="50">work</text>
+    <line x1="1090" y1="46" x2="1120" y2="46" stroke="#7d7d79" stroke-dasharray="4 5"/><text x="1126" y="50">report</text>
+    <line x1="1190" y1="46" x2="1220" y2="46" stroke="#e10600" stroke-width="1.5"/><text x="1226" y="50" fill="#e10600">learning</text>
+  </g>
+</svg>
+  </div>
+</main>
+</body>
+</html>

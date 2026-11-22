@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ritland Studio — Digital Prototyping</title>
+<meta name="description" content="Ritland Studio, a digital prototyping studio for physical design. Nicholas Ritland.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #121211;
+    --dim: #7d7d79;
+    --faint: #c7c7c3;
+    --line: rgba(18,18,17,0.14);
+    --paper: #fff;
+    --accent: #e10600;
+    /* Futura where installed; Jost (open-source Futura revival) everywhere else */
+    --futura: "Futura PT", "Futura", "Jost", "Century Gothic", sans-serif;
+    --pad: clamp(20px, 4vw, 48px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+  body {
+    font-family: var(--futura);
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.75;
+    letter-spacing: 0.02em;
+    min-height: 100vh;
+    padding-bottom: 56px;
+  }
+  a, button { color: inherit; text-decoration: none; font: inherit; letter-spacing: inherit; }
+  a:hover, button:hover { color: var(--accent); }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+  ::selection { background: var(--ink); color: var(--paper); }
+  .dim { color: var(--dim); }
+  .up { text-transform: uppercase; letter-spacing: 0.16em; font-size: 11px; }
+
+  /* ---------- Top bar ---------- */
+  .bar {
+    position: sticky; top: 0; z-index: 5; background: var(--paper);
+    display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    padding: 0 var(--pad); height: 52px; border-bottom: 1px solid var(--line);
+  }
+  .bar .id { display: flex; align-items: center; gap: 10px; }
+  .bar .id b { width: 7px; height: 7px; background: var(--ink); display: inline-block; }
+  .bar .id:hover b { background: var(--accent); }
+  .bar nav { display: flex; gap: clamp(14px, 2.4vw, 32px); }
+  .bar nav a { color: var(--dim); padding: 12px 0; }
+  .bar nav a span { color: var(--faint); }
+  .bar nav a:hover, .bar nav a:hover span { color: var(--accent); }
+
+  /* ---------- Console ---------- */
+  main {
+    padding: clamp(48px, 10vh, 112px) var(--pad) 30vh;
+    display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 680px); column-gap: clamp(24px, 6vw, 96px);
+  }
+  .rail { position: sticky; top: 100px; align-self: start; display: grid; gap: 6px; }
+  .rail p { display: flex; justify-content: space-between; gap: 12px; }
+  .rail p span:last-child { color: var(--ink); white-space: nowrap; }
+  .console { min-width: 0; }
+
+  .cmd { margin-bottom: clamp(44px, 8vh, 72px); scroll-margin-top: 90px; }
+  .prompt { display: flex; gap: 10px; color: var(--dim); margin-bottom: 14px; }
+  .prompt .p { color: var(--ink); }
+  .prompt .path { color: var(--faint); }
+  .prompt .c { color: var(--ink); }
+  .out { padding-left: 20px; border-left: 1px solid var(--line); }
+  .out p + p { margin-top: 10px; }
+  .out .lead { font-size: 18px; line-height: 1.5; letter-spacing: 0.01em; max-width: 34ch; }
+  .out .note { color: var(--dim); max-width: 58ch; }
+
+  .rows { display: grid; }
+  .rows .r {
+    display: grid; grid-template-columns: 40px 110px 1fr; gap: 16px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+  }
+  .rows .r:first-child { padding-top: 0; }
+  .rows .r:last-child { border-bottom: 0; }
+  .rows .r span:first-child { color: var(--faint); }
+  .rows .r span:last-child { color: var(--dim); }
+
+  .proj { display: block; }
+  .proj img { display: block; width: 100%; height: auto; border: 1px solid var(--line); margin-bottom: 12px; transition: border-color .2s; }
+  .proj:hover img { border-color: var(--accent); }
+  .proj .rows .r { border-bottom: 0; padding: 0; }
+  .proj i { font-style: normal; display: inline-block; transition: transform .2s; }
+  .proj:hover i { transform: translateX(4px); color: var(--accent); }
+  .proj:hover .rows .r span:last-child { color: var(--ink); }
+
+  .mail { display: inline-flex; gap: 12px; align-items: baseline; font-size: 18px; }
+  .mail i { font-style: normal; color: var(--dim); transition: transform .2s; }
+  .mail:hover i { color: var(--accent); transform: translateX(4px); }
+
+  /* live prompt */
+  .live { display: flex; align-items: center; gap: 10px; color: var(--dim); }
+  .live .p { color: var(--ink); }
+  .live label { position: absolute; left: -9999px; }
+  .live input {
+    flex: 1; min-width: 0; background: none; border: 0; outline: none;
+    color: var(--ink); font: inherit; letter-spacing: inherit; caret-color: var(--accent);
+  }
+  .live input::placeholder { color: var(--faint); }
+  .log { margin-bottom: 14px; }
+  .log div { color: var(--dim); }
+  .log div.c { color: var(--ink); }
+  .log div.c::before { content: "› "; }
+  .log div.err { color: var(--accent); }
+
+  .cursor { display: inline-block; width: 8px; height: 1.05em; background: var(--ink); vertical-align: -0.15em; margin-left: 2px; }
+
+  /* ---------- Status line ---------- */
+  .status {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--paper);
+    display: flex; justify-content: space-between; gap: 16px;
+    padding: 0 var(--pad); height: 36px; align-items: center; border-top: 1px solid var(--line);
+    color: var(--dim);
+  }
+  .status .ok::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); margin-right: 8px; vertical-align: 1px; }
+  .status .keys { color: var(--faint); }
+
+  /* ---------- Motion ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .cursor { animation: blink 1.05s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .js .cmd { opacity: 0; transform: translateY(6px); transition: opacity .5s ease, transform .5s ease; }
+    .js .cmd.on { opacity: 1; transform: none; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 820px) {
+    main { grid-template-columns: 1fr; }
+    .rail { position: static; margin-bottom: 48px; max-width: 320px; }
+  }
+  @media (max-width: 560px) {
+    .bar nav a span, .status .keys { display: none; }
+    .rows .r { grid-template-columns: 28px 1fr; }
+    .rows .r span:last-child { grid-column: 2; }
+    .out { padding-left: 14px; }
+  }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");</script>
+
+<header class="bar">
+  <a class="id up" href="#top"><b></b>Ritland Studio</a>
+  <nav class="up" aria-label="Primary">
+    <a href="#practice"><span>1 </span>Practice</a>
+    <a href="#process"><span>2 </span>Process</a>
+    <a href="#work"><span>3 </span>Work</a>
+    <a href="#contact"><span>4 </span>Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <aside class="rail up dim" aria-label="Studio details">
+    <p><span>Studio</span><span>Ritland</span></p>
+    <p><span>Principal</span><span>N. Ritland</span></p>
+    <p><span>Discipline</span><span>Prototyping</span></p>
+  </aside>
+
+  <!-- DRAFT COPY for review -->
+  <div class="console">
+    <section class="cmd" id="intro">
+      <div class="prompt"><span class="p">›</span><span class="c">about</span></div>
+      <div class="out">
+        <p class="lead">Ritland Studio. Digital prototyping for physical design.</p>
+        <p class="note">Nicholas Ritland</p>
+      </div>
+    </section>
+
+    <section class="cmd" id="practice">
+      <div class="prompt"><span class="p">›</span><span class="c">practice</span></div>
+      <div class="out">
+        <p>A small studio for product design and fabrication.</p>
+        <p class="note">Each project becomes a working digital twin: geometry, materials and assembly logic held in one model. Drawings, parts lists and build instructions come straight from it, so the first build is the right one.</p>
+      </div>
+    </section>
+
+    <section class="cmd" id="process">
+      <div class="prompt"><span class="p">›</span><span class="c">process</span></div>
+      <div class="out rows">
+        <div class="r"><span>01</span><span>brief</span><span>Define the problem, the constraints and what a successful build looks like.</span></div>
+        <div class="r"><span>02</span><span>model</span><span>Parametric CAD and a digital twin of the design and its parts.</span></div>
+        <div class="r"><span>03</span><span>test</span><span>Check fit, strength, cost and buildability; revise in the model, not the workshop.</span></div>
+        <div class="r"><span>04</span><span>hand-off</span><span>Drawings, bills of materials and assembly guides, ready to fabricate.</span></div>
+      </div>
+      <p class="up" style="margin-top:14px;padding-left:20px"><a href="how.html" style="color:var(--dim)">diagram: how the studio works →</a></p>
+    </section>
+
+    <section class="cmd" id="work">
+      <div class="prompt"><span class="p">›</span><span class="c">work</span></div>
+      <div class="out">
+        <a class="proj" href="work/aquaculture.html">
+          <span class="rows"><span class="r"><span>001</span><span>aquaculture</span><span>Indoor aquaculture kit, concept design and digital prototype. 2026 <i>→</i></span></span></span>
+        </a>
+        <p class="note" style="margin-top:14px">1 entry. More projects are being documented.</p>
+      </div>
+    </section>
+
+    <section class="cmd" id="contact">
+      <div class="prompt"><span class="p">›</span><span class="c">contact</span></div>
+      <div class="out">
+        <p class="note">New projects and collaborations:</p>
+        <p><a class="mail" href="mailto:nicholas.ritland@gmail.com">nicholas.ritland@gmail.com <i>→</i></a></p>
+      </div>
+    </section>
+
+
+    <section class="cmd" id="shell" aria-label="Command line">
+      <div class="log" id="log" aria-live="polite"></div>
+      <form class="live" id="shell-form" autocomplete="off">
+        <span class="p">›</span><span style="color:var(--faint)">~</span>
+        <label for="shell-in">Type a command</label>
+        <input id="shell-in" type="text" spellcheck="false" placeholder="type help">
+        <span class="cursor" id="cur" aria-hidden="true"></span>
+      </form>
+    </section>
+  </div>
+</main>
+
+<footer class="status up">
+  <span class="ok">Ready</span>
+  <span class="keys">1–4 jump · / command</span>
+  <span id="clock">&nbsp;</span>
+</footer>
+
+<script>
+(function () {
+  // reveal sections as they enter view
+  var cmds = document.querySelectorAll(".cmd");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    cmds.forEach(function (c) { io.observe(c); });
+  } else { cmds.forEach(function (c) { c.classList.add("on"); }); }
+
+  // clock
+  var clock = document.getElementById("clock");
+  function tick() {
+    var d = new Date();
+    clock.textContent = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }) + " " +
+      (Intl.DateTimeFormat().resolvedOptions().timeZone || "").split("/").pop().replace(/_/g, " ");
+  }
+  tick(); setInterval(tick, 1000);
+
+  // shell
+  var input = document.getElementById("shell-in"), log = document.getElementById("log"),
+      cur = document.getElementById("cur"), form = document.getElementById("shell-form");
+  var sections = { practice: "practice", process: "process", work: "work", contact: "contact", whoami: "intro", about: "intro" };
+  var pages = { how: "how.html", aquaculture: "work/aquaculture.html", "open aquaculture": "work/aquaculture.html", "cd work/aquaculture": "work/aquaculture.html" };
+  function line(text, cls) { var d = document.createElement("div"); d.textContent = text; if (cls) d.className = cls; log.appendChild(d); }
+  function go(id) { document.getElementById(id).scrollIntoView({ behavior: "smooth", block: "start" }); }
+  input.addEventListener("input", function () { cur.style.display = input.value ? "none" : ""; });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var raw = input.value.trim(), c = raw.toLowerCase();
+    input.value = ""; cur.style.display = "";
+    if (!c) return;
+    line(raw, "c");
+    if (c === "help") { line("practice · process · how · work · aquaculture · contact · whoami · email · clear"); }
+    else if (pages[c]) { line("opening " + pages[c]); location.href = pages[c]; }
+    else if (c === "clear") { log.innerHTML = ""; }
+    else if (c === "email" || c === "mail") { line("opening mail"); location.href = "mailto:nicholas.ritland@gmail.com"; }
+    else if (sections[c]) { line("→ " + c); go(sections[c]); }
+    else { line("command not found: " + raw + ". Type help.", "err"); }
+  });
+
+  // keyboard: 1–4 jump, / focuses the shell
+  document.addEventListener("keydown", function (e) {
+    if (e.target === input || e.metaKey || e.ctrlKey || e.altKey) return;
+    var map = { "1": "practice", "2": "process", "3": "work", "4": "contact" };
+    if (map[e.key]) { go(map[e.key]); }
+    else if (e.key === "/") { e.preventDefault(); go("shell"); input.focus({ preventScroll: true }); }
+  });
+})();
+</script>
+</body>
+</html>

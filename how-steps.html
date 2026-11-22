@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the studio works — Ritland Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#121211; --dim:#7d7d79; --faint:#c7c7c3; --line:rgba(18,18,17,.14); --accent:#e10600;
+    --futura:"Futura PT","Futura","Jost","Century Gothic",sans-serif; --pad:clamp(20px,4vw,48px); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { background:#fff; color:var(--ink); -webkit-font-smoothing:antialiased; }
+  body { font-family:var(--futura); font-weight:300; font-size:15px; line-height:1.75; letter-spacing:.02em; }
+  a { color:inherit; text-decoration:none; } a:hover { color:var(--accent); }
+  .up { text-transform:uppercase; letter-spacing:.16em; font-size:11px; }
+  .bar { position:sticky; top:0; z-index:5; background:#fff; display:flex; justify-content:space-between; align-items:center;
+    padding:0 var(--pad); height:52px; border-bottom:1px solid var(--line); }
+  .bar .id { display:flex; align-items:center; gap:10px; } .bar .id b { width:7px; height:7px; background:var(--ink); display:inline-block; }
+  main { padding:clamp(40px,8vh,90px) var(--pad) 80px; max-width:1480px; margin:0 auto; }
+  .prompt { display:flex; gap:10px; color:var(--dim); margin-bottom:14px; } .prompt .p,.prompt .c { color:var(--ink); } .prompt .path { color:var(--faint); }
+  .out { padding-left:20px; border-left:1px solid var(--line); max-width:680px; margin-bottom:28px; }
+  .out .note { color:var(--dim); }
+  .dia { border:1px solid var(--line); }
+  .dia svg { display:block; width:100%; height:auto; }
+  svg text { font-family:var(--futura); text-transform:uppercase; letter-spacing:.14em; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="id up" href="index.html"><b></b>Ritland Studio</a>
+  <a class="up" href="index.html#process" style="color:var(--dim)">← process</a>
+</header>
+<main>
+  <div class="prompt"><span class="p">›</span><span class="c">how</span></div>
+  <div class="out"><p class="note">Every project is built and tested on screen before anything is made. A team of AI assistants does the checking, and everything they learn carries into the next project.</p>
+    <p class="note up" style="margin-top:12px"><a href="how-detailed.html">detailed version →</a></p></div>
+
+  <div class="dia" id="dia">
+<svg viewBox="0 0 1400 600" role="img" aria-label="How the studio works, in five steps: you bring an idea; it is built on screen part by part; an AI team tests fit, strength and cost; you get drawings, a parts list and build instructions; every lesson is kept, so the next project starts further ahead.">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#121211" stroke-width="1.3"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#e10600" stroke-width="1.3"/></marker>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0 H0 V40" fill="none" stroke="#121211" stroke-opacity=".05"/></pattern>
+  </defs>
+  <rect width="1400" height="600" fill="url(#g)"/>
+  <rect x="16" y="16" width="1368" height="568" fill="none" stroke="#c7c7c3"/>
+  <text x="40" y="52" font-size="12" fill="#7d7d79">How the studio works</text>
+  <path d="M1240 230 V140 H430 V226" fill="none" stroke="#e10600" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#r)"/>
+  <rect x="560" y="126" width="280" height="28" fill="#fff"/>
+  <text x="700" y="145" font-size="12" fill="#e10600" text-anchor="middle">the next project starts smarter</text>
+    <circle cx="160" cy="300" r="70" fill="#fff" stroke="#121211" stroke-width="1.3"/>
+  <text x="160" y="316" font-size="44" font-weight="300" fill="#121211" text-anchor="middle">01</text>
+  <text x="160" y="418" font-size="19" fill="#121211" text-anchor="middle">Your idea</text>
+  <text x="160" y="452" font-size="12" fill="#7d7d79" text-anchor="middle">you bring the problem</text>
+  <text x="160" y="474" font-size="12" fill="#7d7d79" text-anchor="middle">and the goals</text>
+  <circle cx="430" cy="300" r="70" fill="#fff" stroke="#121211" stroke-width="1.3"/>
+  <text x="430" y="316" font-size="44" font-weight="300" fill="#121211" text-anchor="middle">02</text>
+  <text x="430" y="418" font-size="19" fill="#121211" text-anchor="middle">Built on screen</text>
+  <text x="430" y="452" font-size="12" fill="#7d7d79" text-anchor="middle">every part modelled</text>
+  <text x="430" y="474" font-size="12" fill="#7d7d79" text-anchor="middle">before anything is made</text>
+  <circle cx="700" cy="300" r="70" fill="#fff" stroke="#121211" stroke-width="1.3"/>
+  <text x="700" y="316" font-size="44" font-weight="300" fill="#121211" text-anchor="middle">03</text>
+  <text x="700" y="418" font-size="19" fill="#121211" text-anchor="middle">Tested</text>
+  <text x="700" y="452" font-size="12" fill="#7d7d79" text-anchor="middle">an AI team checks fit,</text>
+  <text x="700" y="474" font-size="12" fill="#7d7d79" text-anchor="middle">strength and cost</text>
+  <circle cx="970" cy="300" r="70" fill="#fff" stroke="#121211" stroke-width="1.3"/>
+  <text x="970" y="316" font-size="44" font-weight="300" fill="#121211" text-anchor="middle">04</text>
+  <text x="970" y="418" font-size="19" fill="#121211" text-anchor="middle">Ready to make</text>
+  <text x="970" y="452" font-size="12" fill="#7d7d79" text-anchor="middle">drawings, parts list</text>
+  <text x="970" y="474" font-size="12" fill="#7d7d79" text-anchor="middle">and build instructions</text>
+  <circle cx="1240" cy="300" r="70" fill="#fff" stroke="#e10600" stroke-width="1.8"/>
+  <text x="1240" y="316" font-size="44" font-weight="300" fill="#e10600" text-anchor="middle">05</text>
+  <text x="1240" y="418" font-size="19" fill="#121211" text-anchor="middle">Lessons kept</text>
+  <text x="1240" y="452" font-size="12" fill="#7d7d79" text-anchor="middle">every mistake becomes</text>
+  <text x="1240" y="474" font-size="12" fill="#7d7d79" text-anchor="middle">a rule for next time</text>
+  <path d="M242 300 H346" fill="none" stroke="#121211" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M512 300 H616" fill="none" stroke="#121211" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M782 300 H886" fill="none" stroke="#121211" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M1052 300 H1156" fill="none" stroke="#121211" stroke-width="1.3" marker-end="url(#a)"/>
+  <text x="700" y="548" font-size="11" fill="#c7c7c3" text-anchor="middle">fixed on screen, not in the workshop · the first build is the right one</text>
+</svg>
+  </div>
+</main>
+</body>
+</html>

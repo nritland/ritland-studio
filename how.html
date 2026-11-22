@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the studio works — Ritland Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#121211; --dim:#7d7d79; --faint:#c7c7c3; --line:rgba(18,18,17,.14); --accent:#e10600;
+    --futura:"Futura PT","Futura","Jost","Century Gothic",sans-serif; --pad:clamp(20px,4vw,48px); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { background:#fff; color:var(--ink); -webkit-font-smoothing:antialiased; }
+  body { font-family:var(--futura); font-weight:300; font-size:15px; line-height:1.75; letter-spacing:.02em; }
+  a { color:inherit; text-decoration:none; } a:hover { color:var(--accent); }
+  .up { text-transform:uppercase; letter-spacing:.16em; font-size:11px; }
+  .bar { position:sticky; top:0; z-index:5; background:#fff; display:flex; justify-content:space-between; align-items:center;
+    padding:0 var(--pad); height:52px; border-bottom:1px solid var(--line); }
+  .bar .id { display:flex; align-items:center; gap:10px; } .bar .id b { width:7px; height:7px; background:var(--ink); display:inline-block; }
+  main { padding:clamp(40px,8vh,90px) var(--pad) 80px; max-width:1480px; margin:0 auto; }
+  .prompt { display:flex; gap:10px; color:var(--dim); margin-bottom:14px; } .prompt .p,.prompt .c { color:var(--ink); } .prompt .path { color:var(--faint); }
+  .out { padding-left:20px; border-left:1px solid var(--line); max-width:680px; margin-bottom:28px; }
+  .out .note { color:var(--dim); }
+  .dia { border:1px solid var(--line); }
+  .dia svg { display:block; width:100%; height:auto; }
+  svg text { font-family:var(--futura); text-transform:uppercase; letter-spacing:.14em; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="id up" href="index.html"><b></b>Ritland Studio</a>
+  <a class="up" href="index.html#process" style="color:var(--dim)">← process</a>
+</header>
+<main>
+  <div class="prompt"><span class="p">›</span><span class="c">how</span></div>
+  <div class="out"><p class="note">You talk to one coordinator. It hands the work to AI assistants and design tools, checks what comes back, and sends the results to the team. Everything it learns goes into a shared memory, so each project starts from the last.</p>
+    <p class="note up" style="margin-top:12px"><a href="how-steps.html">in five steps →</a> &nbsp; <a href="how-detailed.html">detailed workflow →</a></p></div>
+
+  <div class="dia" id="dia">
+<svg viewBox="0 0 1400 830" role="img" aria-label="Map of the studio system: you ask in plain words; the coordinator, Hermes, plans the work and checks results; it hands tasks to AI assistants and runs design tools (3D model, drawings, simulations); it delivers drawings and files to the team; underneath, a shared memory of notes and playbooks is read and written on every job.">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#121211" stroke-width="1.3"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#e10600" stroke-width="1.3"/></marker>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0 H0 V40" fill="none" stroke="#121211" stroke-opacity=".05"/></pattern>
+  </defs>
+  <rect width="1400" height="830" fill="url(#g)"/>
+  <rect x="16" y="16" width="1368" height="798" fill="none" stroke="#c7c7c3"/>
+  <text x="40" y="52" font-size="12" fill="#7d7d79">How the studio is wired</text>
+    <rect x="60" y="300" width="260" height="130" fill="#fff" stroke="#121211" stroke-width="1.3"/>
+  <text x="190.0" y="340" font-size="19" fill="#121211" text-anchor="middle">You</text>
+  <text x="190.0" y="368" font-size="12" fill="#7d7d79" text-anchor="middle">ask in plain words</text>
+  <text x="190.0" y="414" font-size="10" fill="#c7c7c3" text-anchor="middle">chat on phone or desktop</text>
+  <rect x="500" y="280" width="400" height="170" fill="#fff" stroke="#121211" stroke-width="1.3"/>
+  <text x="700.0" y="320" font-size="22" fill="#121211" text-anchor="middle">The coordinator</text>
+  <text x="700.0" y="348" font-size="12" fill="#7d7d79" text-anchor="middle">plans the work, hands it out</text>
+  <text x="700.0" y="368" font-size="12" fill="#7d7d79" text-anchor="middle">and checks every result</text>
+  <text x="700.0" y="434" font-size="10" fill="#c7c7c3" text-anchor="middle">Hermes · runs on the studio PC</text>
+  <rect x="500" y="70" width="400" height="130" fill="#fff" stroke="#121211" stroke-width="1.3"/>
+  <text x="700.0" y="110" font-size="19" fill="#121211" text-anchor="middle">AI assistants</text>
+  <text x="700.0" y="138" font-size="12" fill="#7d7d79" text-anchor="middle">specialists for research,</text>
+  <text x="700.0" y="158" font-size="12" fill="#7d7d79" text-anchor="middle">modelling and review</text>
+  <text x="700.0" y="184" font-size="10" fill="#c7c7c3" text-anchor="middle">cloud + local AI models</text>
+  <rect x="500" y="530" width="400" height="130" fill="#fff" stroke="#121211" stroke-width="1.3"/>
+  <text x="700.0" y="570" font-size="19" fill="#121211" text-anchor="middle">Design tools</text>
+  <text x="700.0" y="598" font-size="12" fill="#7d7d79" text-anchor="middle">3D model, drawings, simulations</text>
+  <text x="700.0" y="644" font-size="10" fill="#c7c7c3" text-anchor="middle">Rhino · Blender · Python</text>
+  <rect x="1080" y="300" width="260" height="130" fill="#fff" stroke="#121211" stroke-width="1.3"/>
+  <text x="1210.0" y="340" font-size="19" fill="#121211" text-anchor="middle">The team</text>
+  <text x="1210.0" y="368" font-size="12" fill="#7d7d79" text-anchor="middle">gets drawings + files</text>
+  <text x="1210.0" y="414" font-size="10" fill="#c7c7c3" text-anchor="middle">shared drive · website · app</text>
+  <rect x="60" y="700" width="1280" height="80" fill="#fff" stroke="#e10600" stroke-width="1.8"/>
+  <text x="700.0" y="740" font-size="19" fill="#e10600" text-anchor="middle"></text>
+  <text x="700.0" y="764" font-size="10" fill="#c7c7c3" text-anchor="middle"></text>
+  <g fill="none" stroke="#121211" stroke-width="1.3">
+    <path d="M320 345 H496" marker-end="url(#a)"/>
+    <path d="M500 385 H324" marker-end="url(#a)"/>
+    <path d="M680 280 V204" marker-end="url(#a)"/>
+    <path d="M720 200 V276" marker-end="url(#a)"/>
+    <path d="M680 450 V526" marker-end="url(#a)"/>
+    <path d="M720 530 V454" marker-end="url(#a)"/>
+    <path d="M900 365 H1076" marker-end="url(#a)"/>
+  </g>
+  <g fill="none" stroke="#e10600" stroke-width="1.5">
+    <path d="M500 430 H440 V696" marker-end="url(#r)"/>
+    <path d="M960 696 V430 H904" marker-end="url(#r)"/>
+  </g>
+  <g font-size="10" fill="#7d7d79">
+    <text x="408" y="337" text-anchor="middle">request</text>
+    <text x="412" y="403" text-anchor="middle">results</text>
+    <text x="668" y="246" text-anchor="end">tasks</text>
+    <text x="732" y="246">answers</text>
+    <text x="668" y="496" text-anchor="end">builds</text>
+    <text x="732" y="496">checks</text>
+    <text x="988" y="357" text-anchor="middle">delivers</text>
+  </g>
+  <g font-size="10" fill="#e10600">
+    <text x="452" y="580">writes</text>
+    <text x="948" y="580" text-anchor="end">reads</text>
+  </g>
+  <text x="700" y="736" font-size="19" fill="#e10600" text-anchor="middle">Memory</text>
+  <text x="700" y="762" font-size="12" fill="#7d7d79" text-anchor="middle">notes and playbooks · everything learned is written down and reused</text>
+</svg>
+  </div>
+</main>
+</body>
+</html>
