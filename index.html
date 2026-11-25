@@ -140,6 +140,7 @@
     .rows .r span:last-child { grid-column: 2; }
     .out { padding-left: 14px; }
   }
+@media (max-width:560px){ .nav-svc{display:none} }
 </style>
 </head>
 <body>
@@ -149,9 +150,10 @@
   <a class="id up" href="#top"><b></b>Ritland Studio</a>
   <nav class="up" aria-label="Primary">
     <a href="#practice"><span>1 </span>Practice</a>
-    <a href="#process"><span>2 </span>Process</a>
-    <a href="#work"><span>3 </span>Work</a>
-    <a href="#contact"><span>4 </span>Contact</a>
+    <a href="#services" class="nav-svc"><span>2 </span>Services</a>
+    <a href="#process"><span>3 </span>Process</a>
+    <a href="#work"><span>4 </span>Work</a>
+    <a href="#contact"><span>5 </span>Contact</a>
   </nav>
 </header>
 
@@ -177,6 +179,16 @@
       <div class="out">
         <p>A small studio for product design and fabrication.</p>
         <p class="note">Each project becomes a working digital twin: geometry, materials and assembly logic held in one model. Drawings, parts lists and build instructions come straight from it, so the first build is the right one.</p>
+      </div>
+    </section>
+
+    <section class="cmd" id="services">
+      <div class="prompt"><span class="p">›</span><span class="c">services</span></div>
+      <div class="out rows">
+        <div class="r"><span>01</span><span>product design</span><span>Concept to buildable kit: parametric CAD, parts lists and assembly guides.</span></div>
+        <div class="r"><span>02</span><span>simulation</span><span>Flow, fit and load checks on the model before anything is built.</span></div>
+        <div class="r"><span>03</span><span>rendering</span><span>Photoreal product renders for new and existing products.</span></div>
+        <div class="r"><span>04</span><span>marketing packages</span><span>Listing, web and launch images, and social assets, from one model.</span></div>
       </div>
     </section>
 
@@ -224,7 +236,7 @@
 
 <footer class="status up">
   <span class="ok">Ready</span>
-  <span class="keys">1–4 jump · / command</span>
+  <span class="keys">1–5 jump · / command</span>
   <span id="clock">&nbsp;</span>
 </footer>
 
@@ -251,7 +263,7 @@
   // shell
   var input = document.getElementById("shell-in"), log = document.getElementById("log"),
       cur = document.getElementById("cur"), form = document.getElementById("shell-form");
-  var sections = { practice: "practice", process: "process", work: "work", contact: "contact", whoami: "intro", about: "intro" };
+  var sections = { practice: "practice", services: "services", process: "process", work: "work", contact: "contact", whoami: "intro", about: "intro" };
   var pages = { how: "how.html", aquaculture: "work/aquaculture.html", "open aquaculture": "work/aquaculture.html", "cd work/aquaculture": "work/aquaculture.html" };
   function line(text, cls) { var d = document.createElement("div"); d.textContent = text; if (cls) d.className = cls; log.appendChild(d); }
   function go(id) { document.getElementById(id).scrollIntoView({ behavior: "smooth", block: "start" }); }
@@ -262,7 +274,7 @@
     input.value = ""; cur.style.display = "";
     if (!c) return;
     line(raw, "c");
-    if (c === "help") { line("practice · process · how · work · aquaculture · contact · whoami · email · clear"); }
+    if (c === "help") { line("practice · services · process · how · work · aquaculture · contact · whoami · email · clear"); }
     else if (pages[c]) { line("opening " + pages[c]); location.href = pages[c]; }
     else if (c === "clear") { log.innerHTML = ""; }
     else if (c === "email" || c === "mail") { line("opening mail"); location.href = "mailto:nicholas.ritland@gmail.com"; }
@@ -270,10 +282,10 @@
     else { line("command not found: " + raw + ". Type help.", "err"); }
   });
 
-  // keyboard: 1–4 jump, / focuses the shell
+  // keyboard: 1–5 jump, / focuses the shell
   document.addEventListener("keydown", function (e) {
     if (e.target === input || e.metaKey || e.ctrlKey || e.altKey) return;
-    var map = { "1": "practice", "2": "process", "3": "work", "4": "contact" };
+    var map = { "1": "practice", "2": "services", "3": "process", "4": "work", "5": "contact" };
     if (map[e.key]) { go(map[e.key]); }
     else if (e.key === "/") { e.preventDefault(); go("shell"); input.focus({ preventScroll: true }); }
   });
