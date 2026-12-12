@@ -125,9 +125,10 @@
   <a class="id up" href="../index.html"><b></b>Ritland Studio</a>
   <nav class="up" aria-label="Project">
     <a href="#readme"><span>1 </span>Readme</a>
-    <a href="#drawings"><span>2 </span>Drawings</a>
-    <a href="#range"><span>3 </span>Range</a>
-    <a class="k5" href="#approach"><span>4 </span>Approach</a>
+    <a href="#renders"><span>2 </span>Renders</a>
+    <a href="#drawings"><span>3 </span>Drawings</a>
+    <a class="k5" href="#range"><span>4 </span>Range</a>
+    <a class="k5" href="#approach"><span>5 </span>Approach</a>
   </nav>
 </header>
 
@@ -145,10 +146,33 @@
       <p class="note">Concept design and digital prototype for a client. One digital model of each kit; every drawing, parts list and assembly guide comes from it.</p>
     </div>
     <div class="out rows up" style="margin-top:28px">
-      <div class="r"><span>01</span><span>client</span><span>Private</span></div>
+      <div class="r"><span>01</span><span>client</span><span>FlocKit Farms</span></div>
       <div class="r"><span>02</span><span>year</span><span>2026</span></div>
       <div class="r"><span>03</span><span>role</span><span>Concept design · digital prototype · build documents</span></div>
     </div>
+  </section>
+
+  <section class="cmd" id="renders">
+    <div class="prompt"><span class="p">›</span><span class="c">ls renders/</span></div>
+    <div class="out"><p class="note">Concept design for FlocKit Farms, 2026. Final product differs.</p></div>
+      <figure>
+        <img src="img/aq-render-one-tank.jpg" width="2400" height="1500" loading="lazy" alt="Concept render of the single-tank kit">
+        <figcaption class="up"><span>R1 · one tank</span><span></span></figcaption>
+      </figure>
+    <div class="pair">
+      <figure>
+        <img src="img/aq-render-nursery.jpg" width="2400" height="1500" loading="lazy" alt="Concept render of the nursery kit">
+        <figcaption class="up"><span>R2 · nursery</span><span></span></figcaption>
+      </figure>
+      <figure>
+        <img src="img/aq-render-two-tank.jpg" width="2400" height="1500" loading="lazy" alt="Concept render of the two-tank kit">
+        <figcaption class="up"><span>R3 · two tanks</span><span></span></figcaption>
+      </figure>
+    </div>
+      <figure>
+        <img src="img/aq-render-four-tank.jpg" width="2400" height="1500" loading="lazy" alt="Concept render of the four-tank kit">
+        <figcaption class="up"><span>R4 · four tanks</span><span></span></figcaption>
+      </figure>
   </section>
 
   <section class="cmd" id="drawings">
@@ -209,7 +233,7 @@
 
 <footer class="status up">
   <span class="ok">Work 001</span>
-  <span class="keys">1–4 jump · esc home</span>
+  <span class="keys">1–5 jump · esc home</span>
   <span>Ritland Studio</span>
 </footer>
 
@@ -225,7 +249,7 @@
   } else { cmds.forEach(function (c) { c.classList.add("on"); }); }
   document.addEventListener("keydown", function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
-    var map = { "1": "readme", "2": "drawings", "3": "range", "4": "approach" };
+    var map = { "1": "readme", "2": "renders", "3": "drawings", "4": "range", "5": "approach" };
     if (map[e.key]) document.getElementById(map[e.key]).scrollIntoView({ behavior: "smooth", block: "start" });
     else if (e.key === "Escape") location.href = "../index.html";
   });
